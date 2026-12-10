@@ -1,0 +1,6 @@
+{
+  "name": "Expedition",
+  "description": "A self-paced, gamified digital learning ecosystem paired with Science Centre discovery, verified national teacher rankings, Creator Studio, and Expert Council curriculum governance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

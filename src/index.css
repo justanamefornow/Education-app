@@ -1,0 +1,391 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Dark Ceramic — Default Luxury Observatory Material System */
+  --bg-canvas: #0a0b0e;
+  --bg-ceramic: #13151a;
+  --bg-ceramic-elevated: #1b1e26;
+  --bg-ceramic-recessed: #0d0f13;
+  --bg-header: rgba(10, 11, 14, 0.94);
+
+  /* Legacy alias variables so existing components stay seamless */
+  --bg-surface: #13151a;
+  --bg-surface-2: #1b1e26;
+  --bg-surface-3: #232732;
+
+  /* Unifying Alabaster, Pewter & Burnished Brass Ink System */
+  --ink-primary: #f2f0eb;
+  --ink-secondary: #b6bac5;
+  --ink-muted: #8a8f9d;
+  --accent-brass: #d4a359;
+  --accent-brass-soft: rgba(212, 163, 89, 0.16);
+  --accent-primary: #2e8b7a;
+  --accent-primary-hover: #3ea592;
+
+  /* Specular Top-Rim & Hairline Geometry */
+  --border-subtle: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --rim-specular: rgba(255, 255, 255, 0.12);
+
+  /* Primary High-Contrast Ceramic Control */
+  --btn-primary-bg: #f2f0eb;
+  --btn-primary-fg: #0a0b0e;
+  --btn-primary-hover: #ffffff;
+
+  /* Adaptive Mineral Ambient Pigment (Cobalt / Verdigris / Terracotta / Deep Cyan / Brass) */
+  --ambient-rgb: 46, 139, 122;
+
+  /* Weighted Physical Motion Curve */
+  --ease-weighted: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-ceramic:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 10px 28px -12px rgba(0, 0, 0, 0.65),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+  --shadow-ceramic-elevated:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 20px 44px -14px rgba(0, 0, 0, 0.78),
+    0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-ceramic-recessed:
+    0 2px 10px rgba(0, 0, 0, 0.65) inset,
+    0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Optional Archival Daylight mode when explicitly switched off dark */
+html:not(.dark) {
+  --bg-canvas: #f4f1ea;
+  --bg-ceramic: #ffffff;
+  --bg-ceramic-elevated: #ece8de;
+  --bg-ceramic-recessed: #e4dfd3;
+  --bg-header: rgba(244, 241, 234, 0.94);
+  --bg-surface: #ffffff;
+  --bg-surface-2: #ece8de;
+  --bg-surface-3: #e0dacd;
+  --ink-primary: #14161a;
+  --ink-secondary: #434a56;
+  --ink-muted: #68707e;
+  --accent-brass: #a87624;
+  --accent-brass-soft: rgba(168, 118, 36, 0.12);
+  --border-subtle: rgba(20, 22, 26, 0.09);
+  --border-strong: rgba(20, 22, 26, 0.18);
+  --rim-specular: rgba(255, 255, 255, 0.8);
+  --btn-primary-bg: #14161a;
+  --btn-primary-fg: #f4f1ea;
+  --btn-primary-hover: #272c36;
+  --shadow-ceramic: 0 2px 12px -4px rgba(20, 22, 26, 0.08);
+  --shadow-ceramic-elevated: 0 14px 32px -12px rgba(20, 22, 26, 0.14);
+  --shadow-ceramic-recessed: 0 2px 6px rgba(20, 22, 26, 0.08) inset;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    letter-spacing: 0.004em;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.014em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ultra-subtle tactile ceramic micro-grain texture overlay (opacity 0.03) */
+.ceramic-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* Slow-breathing adaptive mineral ambient lighting behind the obsidian canvas */
+@keyframes ambientBreathe {
+  0%,
+  100% {
+    opacity: 0.82;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.045);
+  }
+}
+
+.ambient-mineral-glow {
+  position: fixed;
+  inset: -12% -10% auto -10%;
+  height: 78vh;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      62% 72% at 24% 16%,
+      rgba(var(--ambient-rgb), 0.17) 0%,
+      rgba(var(--ambient-rgb), 0.06) 42%,
+      transparent 74%
+    ),
+    radial-gradient(
+      46% 54% at 82% 8%,
+      rgba(212, 163, 89, 0.07) 0%,
+      transparent 68%
+    );
+  transition: background 900ms var(--ease-weighted);
+  animation: ambientBreathe 11s ease-in-out infinite;
+}
+
+/* Kiln-fired Matte Ceramic Surfaces */
+.ceramic-card {
+  background-color: var(--bg-ceramic);
+  border: 1px solid var(--border-subtle);
+  border-top-color: var(--rim-specular);
+  box-shadow: var(--shadow-ceramic);
+}
+
+.ceramic-elevated {
+  background-color: var(--bg-ceramic-elevated);
+  border: 1px solid var(--border-strong);
+  border-top-color: rgba(255, 255, 255, 0.16);
+  box-shadow: var(--shadow-ceramic-elevated);
+}
+
+.ceramic-recessed {
+  background-color: var(--bg-ceramic-recessed);
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  box-shadow: var(--shadow-ceramic-recessed);
+}
+
+.ceramic-interactive {
+  background-color: var(--bg-ceramic);
+  border: 1px solid var(--border-subtle);
+  border-top-color: var(--rim-specular);
+  box-shadow: var(--shadow-ceramic);
+  transition:
+    transform 320ms var(--ease-weighted),
+    border-color 280ms var(--ease-weighted),
+    background-color 280ms var(--ease-weighted),
+    box-shadow 320ms var(--ease-weighted);
+}
+
+.ceramic-interactive:hover {
+  transform: translateY(-2px);
+  background-color: var(--bg-ceramic-elevated);
+  border-color: var(--border-strong);
+  border-top-color: rgba(255, 255, 255, 0.2);
+  box-shadow: var(--shadow-ceramic-elevated);
+}
+
+/* Backwards-compatible aliases pointing directly to Dark Ceramic */
+.tactile-card {
+  background-color: var(--bg-ceramic);
+  border: 1px solid var(--border-subtle);
+  border-top-color: var(--rim-specular);
+  box-shadow: var(--shadow-ceramic);
+}
+
+.tactile-card-interactive {
+  background-color: var(--bg-ceramic);
+  border: 1px solid var(--border-subtle);
+  border-top-color: var(--rim-specular);
+  box-shadow: var(--shadow-ceramic);
+  transition:
+    transform 300ms var(--ease-weighted),
+    border-color 260ms var(--ease-weighted),
+    background-color 260ms var(--ease-weighted),
+    box-shadow 300ms var(--ease-weighted);
+}
+
+.tactile-card-interactive:hover {
+  transform: translateY(-2px);
+  background-color: var(--bg-ceramic-elevated);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-ceramic-elevated);
+}
+
+/* Micro-Control Restraint: Compact tactile hardware buttons */
+.btn-institutional {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  transition:
+    background-color 180ms var(--ease-weighted),
+    transform 180ms var(--ease-weighted),
+    opacity 180ms ease;
+}
+
+.btn-institutional:hover {
+  background-color: var(--btn-primary-hover);
+}
+
+.btn-institutional:active {
+  transform: translateY(1px);
+}
+
+.btn-ceramic {
+  background-color: var(--bg-ceramic-elevated);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
+  border-top-color: rgba(255, 255, 255, 0.16);
+  transition:
+    background-color 200ms var(--ease-weighted),
+    border-color 200ms var(--ease-weighted),
+    color 200ms var(--ease-weighted),
+    transform 160ms var(--ease-weighted);
+}
+
+.btn-ceramic:hover {
+  background-color: #242833;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.btn-ceramic:active {
+  transform: translateY(1px);
+}
+
+.btn-brass {
+  background-color: rgba(212, 163, 89, 0.14);
+  color: #e6be7d;
+  border: 1px solid rgba(212, 163, 89, 0.36);
+  transition:
+    background-color 200ms var(--ease-weighted),
+    border-color 200ms var(--ease-weighted),
+    transform 160ms var(--ease-weighted);
+}
+
+.btn-brass:hover {
+  background-color: rgba(212, 163, 89, 0.22);
+  border-color: rgba(212, 163, 89, 0.56);
+}
+
+.tactile-btn {
+  transition:
+    transform 160ms var(--ease-weighted),
+    background-color 200ms var(--ease-weighted),
+    border-color 200ms var(--ease-weighted),
+    color 200ms var(--ease-weighted),
+    opacity 180ms ease;
+}
+
+.tactile-btn:active {
+  transform: translateY(1px);
+}
+
+/* Slow kinetic drift for Hero backdrop photography */
+@keyframes slowKenBurns {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.075) translate3d(-0.8%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.hero-kinetic-backdrop {
+  animation: slowKenBurns 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Audio waveform bar pulse */
+@keyframes wavePulse {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.waveform-bar-active {
+  animation: wavePulse 900ms ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Hide scrollbars cleanly on horizontal rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Refined brass instrument range sliders for Science Centre simulations */
+input[type="range"].expedition-slider,
+input[type="range"].expedition-slider-light {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: #252a36;
+  outline: none;
+}
+
+input[type="range"].expedition-slider::-webkit-slider-thumb,
+input[type="range"].expedition-slider-light::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #d4a359;
+  border: 2px solid #0a0b0e;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transition: transform 160ms var(--ease-weighted);
+}
+
+input[type="range"].expedition-slider::-webkit-slider-thumb:hover,
+input[type="range"].expedition-slider-light::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .ceramic-grain,
+  .ambient-mineral-glow,
+  .no-print {
+    display: none !important;
+  }
+}
